@@ -43,6 +43,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.arrestme.benchmark.core.backend.BackendAuthState
+import com.arrestme.benchmark.lifeos.LifeOsSettingsScreen
 import com.arrestme.benchmark.ui.BenchmarkViewModel
 import com.arrestme.benchmark.ui.account.AccountScreen
 import com.arrestme.benchmark.ui.apps.AppSelectionScreen
@@ -516,7 +517,13 @@ private fun ArrestMeBenchmarkApp(vm: BenchmarkViewModel = viewModel()) {
                         onUpdateDisplayName = vm::updateDisplayName,
                         onSetMode = vm::setBackendMode,
                         onSaveCustomUrl = vm::saveCustomBackendUrl,
-                        onTestConnection = vm::testBackendConnection
+                        onTestConnection = vm::testBackendConnection,
+                        onOpenLifeOsSettings = { navController.navigate("lifeos_settings") }
+                    )
+                }
+                composable("lifeos_settings") {
+                    LifeOsSettingsScreen(
+                        onBack = { navController.popBackStack() }
                     )
                 }
             }

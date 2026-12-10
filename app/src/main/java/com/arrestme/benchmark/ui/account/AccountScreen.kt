@@ -94,7 +94,8 @@ fun AccountScreen(
     onUpdateDisplayName: (String) -> Unit,
     onSetMode: (BackendMode) -> Unit,
     onSaveCustomUrl: (String, (UrlValidationResult) -> Unit) -> Unit,
-    onTestConnection: (String?) -> Unit
+    onTestConnection: (String?) -> Unit,
+    onOpenLifeOsSettings: () -> Unit = {}
 ) {
     val scrollState = rememberScrollState()
 
@@ -188,6 +189,30 @@ fun AccountScreen(
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
+            }
+        }
+
+        Card(modifier = Modifier.fillMaxWidth()) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = "LifeOS Local Companion (Optional)",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold
+                )
+                Text(
+                    text = "Pair directly with your Windows LifeOS desktop agent over local LAN mTLS (TLS 1.3). Does not use ArrestMe Cloud and never alters existing Self/Partner sessions.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                OutlinedButton(
+                    onClick = onOpenLifeOsSettings,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("Configure LifeOS Companion")
+                }
             }
         }
     }
